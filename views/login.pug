@@ -1,0 +1,22 @@
+doctype html
+html
+    head
+    title Login
+    link(rel="stylesheet" href = "/styles.css")
+    body 
+        title create
+        h1 login to an account
+        br
+        form(method="POST" action="/login")
+            div
+                label User Name
+                input.form-input(type="text" name="username" placeholder="Username")
+            div 
+                label Password
+                input.form-input(name="password" type = "password" placeholder="Password")
+            button(type="submit") Confirm
+            br
+            br
+        div
+            a(href='/create') Create Account
+            

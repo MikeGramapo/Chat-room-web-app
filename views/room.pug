@@ -1,0 +1,30 @@
+//his index.html
+doctype html
+html
+    head
+        title Secure Chatroom
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet" href="/styles.css") 
+        //passing roomname and username like this prevents inline variables
+        //which makes project more secure against XSS attacks
+        script(src=`/room-init.js?room=${roomName}&user=${username}`)
+        //script.
+              window.roomName = !{JSON.stringify(roomName)};
+              window.username = !{JSON.stringify(username)};
+        script(defer src="/socket.io/socket.io.js")
+        script(defer type="module" src="room_script.js")
+        style.
+            .command-output {
+            color: red;
+            font-style: italic;
+            }
+    body
+        h1 Secure Chatroom
+
+        div(id="message-container")
+        form(id="send-container")
+            input(type="text" id="message-input")
+            button(type ="submit" id="send-button") Send
+    div
+        a(href="/") Return to Chat List
